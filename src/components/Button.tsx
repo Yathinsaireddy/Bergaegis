@@ -33,11 +33,11 @@ export type ButtonProps = ButtonAsButton | ButtonAsAnchor | ButtonAsLink;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-ink text-white border border-ink hover:bg-[#232329] active:bg-ink',
+    'bg-ink text-white border border-ink hover:bg-[#232329] active:bg-ink dark:bg-zinc-100 dark:text-[#0B0B0D] dark:border-zinc-100 dark:hover:bg-white dark:active:bg-zinc-200',
   secondary:
-    'bg-white text-ink border border-black/20 hover:border-ink hover:bg-surface-subtle',
+    'bg-white text-ink border border-black/20 hover:border-ink hover:bg-surface-subtle dark:bg-[#17171B] dark:text-zinc-100 dark:border-white/20 dark:hover:border-white/50 dark:hover:bg-[#1E1E24]',
   ghost:
-    'bg-transparent text-ink border border-transparent hover:bg-black/[0.04]',
+    'bg-transparent text-ink border border-transparent hover:bg-black/[0.04] dark:text-zinc-100 dark:hover:bg-white/[0.06]',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

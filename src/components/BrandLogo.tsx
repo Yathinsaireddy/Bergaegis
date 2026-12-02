@@ -25,7 +25,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         width={1024}
         height={341}
         className={`object-contain ${SIZE_CLASSES[size]} ${
-          inverted ? 'brightness-0 invert' : ''
+          inverted ? 'brightness-0 invert' : 'dark:brightness-0 dark:invert'
         }`}
       />
     </span>

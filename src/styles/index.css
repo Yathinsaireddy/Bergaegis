@@ -3,12 +3,50 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --diag-bg: #ffffff;
+    --diag-node-bg: #ffffff;
+    --diag-node-header: #f6f6f8;
+    --diag-branch-bg: #f6f6f8;
+    --diag-ink: #0b0b0d;
+    --diag-muted: #52525b;
+    --diag-subtle: #71717a;
+    --diag-gateway-bg: #0b0b0d;
+    --diag-gateway-ink: #ffffff;
+    --diag-gateway-muted: #d4d4d8;
+    --diag-gateway-subtle: #a1a1aa;
+    --diag-gateway-divider: rgba(255, 255, 255, 0.18);
+    --diag-grid: rgba(11, 11, 13, 0.06);
+  }
+
+  .dark {
+    --diag-bg: #111114;
+    --diag-node-bg: #17171b;
+    --diag-node-header: #1e1e24;
+    --diag-branch-bg: #17171b;
+    --diag-ink: #f4f4f5;
+    --diag-muted: #a1a1aa;
+    --diag-subtle: #a1a1aa;
+    --diag-gateway-bg: #f4f4f5;
+    --diag-gateway-ink: #0b0b0d;
+    --diag-gateway-muted: #27272c;
+    --diag-gateway-subtle: #52525b;
+    --diag-gateway-divider: rgba(11, 11, 13, 0.16);
+    --diag-grid: rgba(255, 255, 255, 0.05);
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     color: #0b0b0d;
     background-color: #858489;
+  }
+
+  html.dark {
+    color: #f4f4f5;
+    background-color: #09090b;
+    color-scheme: dark;
   }
 
   body {
@@ -25,11 +63,29 @@
     );
     min-height: 100vh;
     overflow-x: clip;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  html.dark body {
+    color: #f4f4f5;
+    background: linear-gradient(
+      180deg,
+      #09090b 0%,
+      #151519 25%,
+      #0b0b0e 50%,
+      #18181d 75%,
+      #09090b 100%
+    );
   }
 
   ::selection {
     background-color: #0b0b0d;
     color: #ffffff;
+  }
+
+  html.dark ::selection {
+    background-color: #f4f4f5;
+    color: #0b0b0d;
   }
 
   /* Accessible visible focus rings across all interactive elements */
@@ -39,6 +95,15 @@
   select:focus-visible,
   textarea:focus-visible {
     outline: 2px solid #0b0b0d;
+    outline-offset: 2px;
+  }
+
+  html.dark a:focus-visible,
+  html.dark button:focus-visible,
+  html.dark input:focus-visible,
+  html.dark select:focus-visible,
+  html.dark textarea:focus-visible {
+    outline: 2px solid #f4f4f5;
     outline-offset: 2px;
   }
 }
@@ -52,6 +117,17 @@
       #858489 50%,
       #b9b9b9 75%,
       #858489 100%
+    );
+  }
+
+  .dark .bergaegis-gradient-canvas {
+    background: linear-gradient(
+      180deg,
+      #09090b 0%,
+      #151519 25%,
+      #0b0b0e 50%,
+      #18181d 75%,
+      #09090b 100%
     );
   }
 

@@ -81,7 +81,7 @@ const JSON_LINES: Array<{
       <>
         <span className="text-zinc-300">  &quot;amount&quot;</span>
         <span className="text-zinc-500">: </span>
-        <span className="text-zinc-100 font-medium">1200</span>
+        <span className="font-medium text-zinc-100">1200</span>
         <span className="text-zinc-500">,</span>
       </>
     ),
@@ -151,7 +151,7 @@ const JSON_LINES: Array<{
       <>
         <span className="text-zinc-300">  &quot;approval_required&quot;</span>
         <span className="text-zinc-500">: </span>
-        <span className="text-white font-medium">true</span>
+        <span className="font-medium text-white">true</span>
         <span className="text-zinc-500">,</span>
       </>
     ),
@@ -174,31 +174,33 @@ const JSON_LINES: Array<{
 
 export const InterceptedRequestInspector: React.FC = () => {
   return (
-    <div className="border border-black/20 bg-white">
+    <div className="border border-black/20 bg-white transition-colors duration-150 dark:border-white/20 dark:bg-[#111114]">
       {/* Inspector Window Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 bg-surface-subtle px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 bg-surface-subtle px-4 py-3 dark:border-white/15 dark:bg-[#17171B]">
         <div className="flex items-center gap-2.5">
           <span
-            className="inline-block h-2 w-2 rounded-full bg-ink"
+            className="inline-block h-2 w-2 rounded-full bg-ink dark:bg-zinc-100"
             aria-hidden="true"
           />
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink dark:text-zinc-100">
             AIRLOCK INSPECTOR · INTERCEPTED PAYLOAD
           </span>
         </div>
-        <span className="border border-black/20 bg-white px-2 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-ink">
+        <span className="border border-black/20 bg-white px-2 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-ink dark:border-white/20 dark:bg-[#111114] dark:text-zinc-100">
           STATUS: PAUSED
         </span>
       </div>
 
       {/* Monospace JSON Code Editor Surface */}
-      <div className="overflow-x-auto bg-[#111114] px-4 py-5 font-mono text-[12.5px] leading-[1.65] sm:px-5 sm:text-[13px]">
+      <div className="overflow-x-auto bg-[#111114] px-4 py-5 font-mono text-[12.5px] leading-[1.65] dark:bg-[#09090B] sm:px-5 sm:text-[13px]">
         <div className="min-w-[360px]" role="region" aria-label="Intercepted JSON payload">
           {JSON_LINES.map((line) => (
             <div
               key={line.num}
               className={`flex items-baseline gap-4 px-2 py-0.5 ${
-                line.highlight ? 'border-l-2 border-white/70 bg-white/[0.04]' : 'border-l-2 border-transparent'
+                line.highlight
+                  ? 'border-l-2 border-white/70 bg-white/[0.04]'
+                  : 'border-l-2 border-transparent'
               }`}
             >
               <span className="w-5 shrink-0 select-none text-right text-[11px] text-zinc-500">
@@ -211,36 +213,38 @@ export const InterceptedRequestInspector: React.FC = () => {
       </div>
 
       {/* Execution Evaluation Checklist */}
-      <div className="border-t border-black/15 bg-surface-subtle">
-        <div className="flex items-center justify-between border-b border-black/10 px-4 py-2.5 sm:px-5">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-muted">
+      <div className="border-t border-black/15 bg-surface-subtle dark:border-white/15 dark:bg-[#17171B]">
+        <div className="flex items-center justify-between border-b border-black/10 px-4 py-2.5 dark:border-white/10 sm:px-5">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-ink-muted dark:text-zinc-400">
             RUNTIME EVALUATION TRACE
           </span>
-          <span className="font-mono text-[11px] text-ink-muted">5 CHECKS</span>
+          <span className="font-mono text-[11px] text-ink-muted dark:text-zinc-400">
+            5 CHECKS
+          </span>
         </div>
-        <ul className="divide-y divide-black/10">
+        <ul className="divide-y divide-black/10 dark:divide-white/10">
           {FINDINGS.map((finding) => {
             const Icon = finding.icon;
             return (
               <li
                 key={finding.id}
-                className="flex items-start justify-between gap-4 bg-white px-4 py-3 sm:px-5"
+                className="flex items-start justify-between gap-4 bg-white px-4 py-3 dark:bg-[#111114] sm:px-5"
               >
                 <div className="flex items-start gap-3">
                   <Icon
-                    className="mt-0.5 h-4 w-4 shrink-0 text-ink"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-ink dark:text-zinc-100"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="text-[13.5px] font-semibold text-ink">
+                    <p className="text-[13.5px] font-semibold text-ink dark:text-zinc-100">
                       {finding.label}
                     </p>
-                    <p className="mt-0.5 text-[12.5px] leading-snug text-ink-muted">
+                    <p className="mt-0.5 text-[12.5px] leading-snug text-ink-muted dark:text-zinc-400">
                       {finding.detail}
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 border border-black/15 bg-surface-subtle px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.08em] text-ink">
+                <span className="shrink-0 border border-black/15 bg-surface-subtle px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.08em] text-ink dark:border-white/15 dark:bg-[#17171B] dark:text-zinc-200">
                   {finding.code}
                 </span>
               </li>

@@ -2,20 +2,25 @@ import React from 'react';
 
 export const HeroArchitectureDiagram: React.FC = () => {
   return (
-    <div className="w-full border border-black/15 bg-white">
+    <div className="w-full border border-black/15 bg-white transition-colors duration-150 dark:border-white/15 dark:bg-[#111114]">
       {/* Technical Specification Header */}
-      <div className="flex items-center justify-between border-b border-black/10 bg-surface-subtle px-4 py-2.5 sm:px-5">
+      <div className="flex items-center justify-between border-b border-black/10 bg-surface-subtle px-4 py-2.5 dark:border-white/10 dark:bg-[#17171B] sm:px-5">
         <div className="flex items-center gap-2.5">
-          <span className="h-2 w-2 rounded-full bg-ink" aria-hidden="true" />
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink">
+          <span
+            className="h-2 w-2 rounded-full bg-ink dark:bg-zinc-100"
+            aria-hidden="true"
+          />
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink dark:text-zinc-100">
             FIG 01 · EXECUTION CONTROL TOPOLOGY
           </span>
         </div>
-        <span className="font-mono text-[11px] text-ink-muted">AIRLOCK v1.1</span>
+        <span className="font-mono text-[11px] text-ink-muted dark:text-zinc-400">
+          AIRLOCK v1.1
+        </span>
       </div>
 
       {/* Crisp Technical Blueprint SVG */}
-      <div className="bg-white p-4 sm:p-6">
+      <div className="bg-white p-4 dark:bg-[#111114] sm:p-6">
         <svg
           viewBox="0 0 920 330"
           className="h-auto w-full"
@@ -33,9 +38,8 @@ export const HeroArchitectureDiagram: React.FC = () => {
               <path
                 d="M 24 0 L 0 0 0 24"
                 fill="none"
-                stroke="#0B0B0D"
-                strokeWidth="0.4"
-                strokeOpacity="0.06"
+                stroke="var(--diag-grid)"
+                strokeWidth="0.6"
               />
             </pattern>
             {/* Arrowhead marker */}
@@ -48,7 +52,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
               markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0B0B0D" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--diag-ink)" />
             </marker>
             <marker
               id="arrow-muted"
@@ -59,7 +63,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
               markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#52525B" />
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--diag-muted)" />
             </marker>
           </defs>
 
@@ -72,7 +76,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             y1="94"
             x2="313"
             y2="94"
-            stroke="#0B0B0D"
+            stroke="var(--diag-ink)"
             strokeWidth="1.4"
             markerEnd="url(#arrow-solid)"
           />
@@ -80,7 +84,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             x="263"
             y="82"
             textAnchor="middle"
-            fill="#52525B"
+            fill="var(--diag-muted)"
             fontFamily="JetBrains Mono, monospace"
             fontSize="9.5"
             letterSpacing="0.06em"
@@ -93,7 +97,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             y1="94"
             x2="703"
             y2="94"
-            stroke="#0B0B0D"
+            stroke="var(--diag-ink)"
             strokeWidth="1.4"
             markerEnd="url(#arrow-solid)"
           />
@@ -101,7 +105,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             x="653"
             y="82"
             textAnchor="middle"
-            fill="#52525B"
+            fill="var(--diag-muted)"
             fontFamily="JetBrains Mono, monospace"
             fontSize="9.5"
             letterSpacing="0.06em"
@@ -113,17 +117,17 @@ export const HeroArchitectureDiagram: React.FC = () => {
           <path
             d="M 400 154 L 400 190 L 250 190 L 250 221"
             fill="none"
-            stroke="#52525B"
+            stroke="var(--diag-muted)"
             strokeWidth="1.25"
             strokeDasharray="4 3"
             markerEnd="url(#arrow-muted)"
           />
-          <circle cx="400" cy="154" r="2.8" fill="#0B0B0D" />
+          <circle cx="400" cy="154" r="2.8" fill="var(--diag-ink)" />
           <text
             x="325"
             y="180"
             textAnchor="middle"
-            fill="#52525B"
+            fill="var(--diag-muted)"
             fontFamily="JetBrains Mono, monospace"
             fontSize="9.5"
             letterSpacing="0.04em"
@@ -135,16 +139,16 @@ export const HeroArchitectureDiagram: React.FC = () => {
           <path
             d="M 520 154 L 520 190 L 670 190 L 670 221"
             fill="none"
-            stroke="#0B0B0D"
+            stroke="var(--diag-ink)"
             strokeWidth="1.25"
             markerEnd="url(#arrow-solid)"
           />
-          <circle cx="520" cy="154" r="2.8" fill="#0B0B0D" />
+          <circle cx="520" cy="154" r="2.8" fill="var(--diag-ink)" />
           <text
             x="595"
             y="180"
             textAnchor="middle"
-            fill="#52525B"
+            fill="var(--diag-muted)"
             fontFamily="JetBrains Mono, monospace"
             fontSize="9.5"
             letterSpacing="0.04em"
@@ -160,8 +164,8 @@ export const HeroArchitectureDiagram: React.FC = () => {
               width="188"
               height="104"
               rx="3"
-              fill="#FFFFFF"
-              stroke="#0B0B0D"
+              fill="var(--diag-node-bg)"
+              stroke="var(--diag-ink)"
               strokeWidth="1.25"
             />
             <rect
@@ -169,14 +173,14 @@ export const HeroArchitectureDiagram: React.FC = () => {
               y="42"
               width="188"
               height="24"
-              fill="#F6F6F8"
-              stroke="#0B0B0D"
+              fill="var(--diag-node-header)"
+              stroke="var(--diag-ink)"
               strokeWidth="1.25"
             />
             <text
               x="38"
               y="58"
-              fill="#52525B"
+              fill="var(--diag-muted)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9.5"
               letterSpacing="0.08em"
@@ -186,7 +190,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="38"
               y="93"
-              fill="#0B0B0D"
+              fill="var(--diag-ink)"
               fontFamily="Inter, sans-serif"
               fontSize="14.5"
               fontWeight="600"
@@ -196,7 +200,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="38"
               y="114"
-              fill="#52525B"
+              fill="var(--diag-muted)"
               fontFamily="Inter, sans-serif"
               fontSize="11.5"
             >
@@ -205,7 +209,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="38"
               y="133"
-              fill="#71717A"
+              fill="var(--diag-subtle)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9.5"
             >
@@ -221,8 +225,8 @@ export const HeroArchitectureDiagram: React.FC = () => {
               width="284"
               height="120"
               rx="3"
-              fill="#0B0B0D"
-              stroke="#0B0B0D"
+              fill="var(--diag-gateway-bg)"
+              stroke="var(--diag-gateway-bg)"
               strokeWidth="1.5"
             />
             <line
@@ -230,14 +234,13 @@ export const HeroArchitectureDiagram: React.FC = () => {
               y1="62"
               x2="602"
               y2="62"
-              stroke="#FFFFFF"
-              strokeOpacity="0.18"
+              stroke="var(--diag-gateway-divider)"
               strokeWidth="1"
             />
             <text
               x="334"
               y="52"
-              fill="#D4D4D8"
+              fill="var(--diag-gateway-muted)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9.5"
               letterSpacing="0.08em"
@@ -248,7 +251,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
               x="586"
               y="52"
               textAnchor="end"
-              fill="#A1A1AA"
+              fill="var(--diag-gateway-subtle)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9"
             >
@@ -257,7 +260,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="334"
               y="91"
-              fill="#FFFFFF"
+              fill="var(--diag-gateway-ink)"
               fontFamily="Inter, sans-serif"
               fontSize="15"
               fontWeight="600"
@@ -267,7 +270,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="334"
               y="114"
-              fill="#D4D4D8"
+              fill="var(--diag-gateway-muted)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="10"
             >
@@ -276,7 +279,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="334"
               y="133"
-              fill="#A1A1AA"
+              fill="var(--diag-gateway-subtle)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="10"
             >
@@ -292,8 +295,8 @@ export const HeroArchitectureDiagram: React.FC = () => {
               width="188"
               height="104"
               rx="3"
-              fill="#FFFFFF"
-              stroke="#0B0B0D"
+              fill="var(--diag-node-bg)"
+              stroke="var(--diag-ink)"
               strokeWidth="1.25"
             />
             <rect
@@ -301,14 +304,14 @@ export const HeroArchitectureDiagram: React.FC = () => {
               y="42"
               width="188"
               height="24"
-              fill="#F6F6F8"
-              stroke="#0B0B0D"
+              fill="var(--diag-node-header)"
+              stroke="var(--diag-ink)"
               strokeWidth="1.25"
             />
             <text
               x="722"
               y="58"
-              fill="#52525B"
+              fill="var(--diag-muted)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9.5"
               letterSpacing="0.08em"
@@ -318,7 +321,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="722"
               y="91"
-              fill="#0B0B0D"
+              fill="var(--diag-ink)"
               fontFamily="Inter, sans-serif"
               fontSize="14"
               fontWeight="600"
@@ -328,7 +331,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="722"
               y="110"
-              fill="#0B0B0D"
+              fill="var(--diag-ink)"
               fontFamily="Inter, sans-serif"
               fontSize="14"
               fontWeight="600"
@@ -338,7 +341,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="722"
               y="133"
-              fill="#71717A"
+              fill="var(--diag-subtle)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9.5"
             >
@@ -354,14 +357,14 @@ export const HeroArchitectureDiagram: React.FC = () => {
               width="292"
               height="76"
               rx="3"
-              fill="#F6F6F8"
-              stroke="#0B0B0D"
+              fill="var(--diag-branch-bg)"
+              stroke="var(--diag-ink)"
               strokeWidth="1.15"
             />
             <text
               x="122"
               y="248"
-              fill="#52525B"
+              fill="var(--diag-muted)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9.5"
               letterSpacing="0.08em"
@@ -371,7 +374,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="122"
               y="269"
-              fill="#0B0B0D"
+              fill="var(--diag-ink)"
               fontFamily="Inter, sans-serif"
               fontSize="13.5"
               fontWeight="600"
@@ -381,7 +384,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="122"
               y="287"
-              fill="#52525B"
+              fill="var(--diag-muted)"
               fontFamily="Inter, sans-serif"
               fontSize="11"
             >
@@ -397,14 +400,14 @@ export const HeroArchitectureDiagram: React.FC = () => {
               width="292"
               height="76"
               rx="3"
-              fill="#F6F6F8"
-              stroke="#0B0B0D"
+              fill="var(--diag-branch-bg)"
+              stroke="var(--diag-ink)"
               strokeWidth="1.15"
             />
             <text
               x="542"
               y="248"
-              fill="#52525B"
+              fill="var(--diag-muted)"
               fontFamily="JetBrains Mono, monospace"
               fontSize="9.5"
               letterSpacing="0.08em"
@@ -414,7 +417,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="542"
               y="269"
-              fill="#0B0B0D"
+              fill="var(--diag-ink)"
               fontFamily="Inter, sans-serif"
               fontSize="13.5"
               fontWeight="600"
@@ -424,7 +427,7 @@ export const HeroArchitectureDiagram: React.FC = () => {
             <text
               x="542"
               y="287"
-              fill="#52525B"
+              fill="var(--diag-muted)"
               fontFamily="Inter, sans-serif"
               fontSize="11"
             >
@@ -435,9 +438,9 @@ export const HeroArchitectureDiagram: React.FC = () => {
       </div>
 
       {/* Footer Caption Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 bg-surface-subtle px-4 py-2.5 text-[12px] text-ink-muted sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 bg-surface-subtle px-4 py-2.5 text-[12px] text-ink-muted dark:border-white/10 dark:bg-[#17171B] dark:text-zinc-400 sm:px-5">
         <span>All agent tool calls terminate at the gateway prior to external mutation.</span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink dark:text-zinc-100">
           ZERO DIRECT API ACCESS
         </span>
       </div>

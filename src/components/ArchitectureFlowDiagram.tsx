@@ -70,12 +70,12 @@ export const ArchitectureFlowDiagram: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Main Pipeline Flow Frame */}
-      <div className="border border-black/15 bg-white p-5 sm:p-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+      <div className="border border-black/15 bg-white p-5 transition-colors duration-150 dark:border-white/15 dark:bg-[#111114] sm:p-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-3 dark:border-white/10">
+          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted dark:text-zinc-400">
             EXECUTION PIPELINE · REQUEST LIFECYCLE
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink">
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink dark:text-zinc-100">
             5 DETERMINISTIC STAGES
           </span>
         </div>
@@ -92,21 +92,25 @@ export const ArchitectureFlowDiagram: React.FC = () => {
                 role="listitem"
                 className={`flex h-full flex-col justify-start border p-4 transition-colors duration-150 ${
                   stage.highlight
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-black/15 bg-surface-subtle text-ink hover:border-black/35'
+                    ? 'border-ink bg-ink text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-[#0B0B0D]'
+                    : 'border-black/15 bg-surface-subtle text-ink hover:border-black/35 dark:border-white/15 dark:bg-[#17171B] dark:text-zinc-100 dark:hover:border-white/35'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`font-mono text-[10.5px] tracking-[0.1em] ${
-                      stage.highlight ? 'text-zinc-300' : 'text-ink-muted'
+                      stage.highlight
+                        ? 'text-zinc-300 dark:text-zinc-600'
+                        : 'text-ink-muted dark:text-zinc-400'
                     }`}
                   >
                     STAGE {stage.step}
                   </span>
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      stage.highlight ? 'bg-white' : 'bg-ink/40'
+                      stage.highlight
+                        ? 'bg-white dark:bg-[#0B0B0D]'
+                        : 'bg-ink/40 dark:bg-zinc-400'
                     }`}
                     aria-hidden="true"
                   />
@@ -117,7 +121,9 @@ export const ArchitectureFlowDiagram: React.FC = () => {
                   </h3>
                   <p
                     className={`mt-1.5 text-[12.5px] leading-snug ${
-                      stage.highlight ? 'text-zinc-300' : 'text-ink-muted'
+                      stage.highlight
+                        ? 'text-zinc-300 dark:text-zinc-700'
+                        : 'text-ink-muted dark:text-zinc-400'
                     }`}
                   >
                     {stage.role}
@@ -127,7 +133,7 @@ export const ArchitectureFlowDiagram: React.FC = () => {
 
               {index < PIPELINE_STAGES.length - 1 && (
                 <div
-                  className="flex items-center justify-center py-0.5 text-ink-muted lg:px-2 lg:py-0"
+                  className="flex items-center justify-center py-0.5 text-ink-muted dark:text-zinc-400 lg:px-2 lg:py-0"
                   aria-hidden="true"
                 >
                   <ArrowDown className="h-4 w-4 lg:hidden" />
@@ -139,23 +145,27 @@ export const ArchitectureFlowDiagram: React.FC = () => {
         </div>
 
         {/* Supporting Controls Layer Matrix */}
-        <div className="mt-8 border-t border-black/15 pt-6">
+        <div className="mt-8 border-t border-black/15 pt-6 dark:border-white/15">
           <div className="mb-4 flex items-center justify-between">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted dark:text-zinc-400">
               INVARIANTS ENFORCED ACROSS THE PIPELINE
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-px border border-black/15 bg-black/15 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-px border border-black/15 bg-black/15 dark:border-white/15 dark:bg-white/15 sm:grid-cols-2 lg:grid-cols-5">
             {CONTROL_GUARANTEES.map((item, idx) => (
               <div
                 key={item.code}
-                className={`bg-white p-4 ${
+                className={`bg-white p-4 dark:bg-[#17171B] ${
                   idx === CONTROL_GUARANTEES.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
                 }`}
               >
-                <span className="font-mono text-[11px] text-ink-muted">{item.code}</span>
-                <h4 className="mt-2 text-[14px] font-semibold text-ink">{item.title}</h4>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-muted">
+                <span className="font-mono text-[11px] text-ink-muted dark:text-zinc-400">
+                  {item.code}
+                </span>
+                <h4 className="mt-2 text-[14px] font-semibold text-ink dark:text-zinc-100">
+                  {item.title}
+                </h4>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-muted dark:text-zinc-400">
                   {item.detail}
                 </p>
               </div>

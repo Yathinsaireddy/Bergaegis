@@ -8,6 +8,16 @@
       name="description"
       content="BergAegis builds deterministic control infrastructure for production AI agents—enforcing permissions, preventing silent errors, and keeping humans in control of high-stakes actions."
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('bergaegis-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
