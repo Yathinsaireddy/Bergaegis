@@ -24,18 +24,19 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-col justify-between lg:col-span-7">
               <div>
                 <p className="tech-kicker text-ink-muted dark:text-zinc-400">
-                  BERGAEGIS · RUNTIME AI GOVERNANCE
+                  BERGAEGIS · AI PROTECTION &amp; CONTROL LAYER
                 </p>
                 <h1
                   id="hero-heading"
                   className="editorial-serif mt-5 text-[40px] font-normal leading-[1.06] text-ink dark:text-zinc-100 sm:text-[54px] lg:text-[62px]"
                 >
-                  AI is the mountain. We build the shield.
+                  The protective control layer for production AI.
                 </h1>
                 <p className="mt-6 max-w-xl text-[17px] leading-[1.65] text-ink-secondary dark:text-zinc-300 sm:text-[18px]">
-                  BergAegis builds deterministic control infrastructure for production AI
-                  agents—enforcing permissions, preventing silent errors, and keeping
-                  humans in control of high-stakes actions.
+                  BergAegis sits between AI agents and your critical systems as a
+                  deterministic protection layer—enforcing least-privilege permissions,
+                  blocking silent failures, and keeping humans in control of high-stakes
+                  execution.
                 </p>
               </div>
 
