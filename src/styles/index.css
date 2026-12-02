@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #0b0b0d;
+    background-color: #858489;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0b0b0d;
+    background: linear-gradient(
+      180deg,
+      #858489 0%,
+      #e7e4ef 25%,
+      #858489 50%,
+      #b9b9b9 75%,
+      #858489 100%
+    );
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #0b0b0d;
+    color: #ffffff;
+  }
+
+  /* Accessible visible focus rings across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0b0b0d;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bergaegis-gradient-canvas {
+    background: linear-gradient(
+      180deg,
+      #858489 0%,
+      #e7e4ef 25%,
+      #858489 50%,
+      #b9b9b9 75%,
+      #858489 100%
+    );
+  }
+
+  .editorial-serif {
+    font-family: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+    letter-spacing: -0.025em;
+  }
+
+  .tech-kicker {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
